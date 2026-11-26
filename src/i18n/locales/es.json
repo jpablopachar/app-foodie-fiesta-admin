@@ -1,0 +1,48 @@
+{
+  "language": "Idioma",
+  "login": {
+    "title": "Panel de administración",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "submit": "Iniciar sesión"
+  },
+  "navigation": {
+    "add": "Agregar producto",
+    "list": "Lista",
+    "orders": "Pedidos",
+    "logout": "Cerrar sesión"
+  },
+  "product": {
+    "name": "Nombre del producto",
+    "description": "Descripción del producto",
+    "placeholder": "Escribe aquí...",
+    "category": "Categoría",
+    "image": "Imagen del producto",
+    "sizes": "Tamaños y precios",
+    "size": "Tamaño",
+    "price": "Precio",
+    "addSize": "Agregar tamaño",
+    "removeSize": "Eliminar tamaño",
+    "popular": "Agregar a populares",
+    "submit": "Agregar producto",
+    "remove": "Eliminar producto"
+  },
+  "list": { "image": "Imagen", "name": "Nombre", "category": "Categoría", "price": "Precio", "remove": "Eliminar" },
+  "categories": { "Curry": "Curry", "Pizza": "Pizza", "Rice": "Arroz", "Deserts": "Postres", "Drinks": "Bebidas", "Fruits": "Frutas" },
+  "orders": {
+    "items": "Productos",
+    "name": "Nombre",
+    "address": "Dirección",
+    "total": "Total",
+    "method": "Método",
+    "payment": "Pago",
+    "done": "Realizado",
+    "pending": "Pendiente",
+    "date": "Fecha",
+    "price": "Precio",
+    "status": "Estado del pedido"
+  },
+  "statuses": { "Order Placed": "Pedido realizado", "Packing": "Preparando", "Shipped": "Enviado", "Out for Delivery": "En reparto", "Delivered": "Entregado" },
+  "messages": { "productAdded": "Producto agregado", "productRemoved": "Producto eliminado" },
+  "errors": { "credentials": "Credenciales inválidas", "unauthorized": "No autorizado. Inicia sesión", "network": "Error de conexión", "request": "La solicitud falló" }
+}

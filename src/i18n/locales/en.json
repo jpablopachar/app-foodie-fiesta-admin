@@ -1,0 +1,48 @@
+{
+  "language": "Language",
+  "login": {
+    "title": "Admin Panel",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Login"
+  },
+  "navigation": {
+    "add": "Add Item",
+    "list": "List",
+    "orders": "Orders",
+    "logout": "Logout"
+  },
+  "product": {
+    "name": "Product Name",
+    "description": "Product Description",
+    "placeholder": "Write here...",
+    "category": "Category",
+    "image": "Product image",
+    "sizes": "Size and Pricing",
+    "size": "Size",
+    "price": "Price",
+    "addSize": "Add Sizing",
+    "removeSize": "Remove size",
+    "popular": "Add to popular",
+    "submit": "Add Product",
+    "remove": "Remove product"
+  },
+  "list": { "image": "Image", "name": "Name", "category": "Category", "price": "Price", "remove": "Remove" },
+  "categories": { "Curry": "Curry", "Pizza": "Pizza", "Rice": "Rice", "Deserts": "Desserts", "Drinks": "Drinks", "Fruits": "Fruits" },
+  "orders": {
+    "items": "Items",
+    "name": "Name",
+    "address": "Address",
+    "total": "Total",
+    "method": "Method",
+    "payment": "Payment",
+    "done": "Done",
+    "pending": "Pending",
+    "date": "Date",
+    "price": "Price",
+    "status": "Order status"
+  },
+  "statuses": { "Order Placed": "Order Placed", "Packing": "Packing", "Shipped": "Shipped", "Out for Delivery": "Out for Delivery", "Delivered": "Delivered" },
+  "messages": { "productAdded": "Product added", "productRemoved": "Product removed" },
+  "errors": { "credentials": "Invalid credentials", "unauthorized": "Not authorized. Please log in", "network": "Network error", "request": "The request failed" }
+}

@@ -1,71 +1,65 @@
-import axios from "axios";
-import React, { useEffect, useState } from "react";
-import { backendUrl, currency } from "../App";
-import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 import { TbTrash } from "react-icons/tb";
+import { CURRENCY } from "../constants/app";
+import { TRANSLATION_KEYS } from "../constants/translationKeys";
+import { useProducts } from "../hooks/useProducts";
 
-const List = ({token}) => {
-  const [list, setList] = useState([]);
+/**
+ * Muestra el catálogo administrativo y permite eliminar productos.
+ * @param {object} props Propiedades de la página.
+ * @param {string} props.token Token administrativo.
+ * @returns {import('react').ReactElement} Lista de productos.
+ */
+export default function List({ token }) {
+  const { t } = useTranslation();
 
-  const fetchList = async () => {
-    try {
-      const response = await axios.get(backendUrl + "/api/product/list");
-      console.log(response.data);
-      if (response.data.success) {
-        setList(response.data.products);
-      } else {
-        toast.error(response.data.message);
-      }
-    } catch (error) {
-      console.log(error);
-      toast.error(error.message);
-    }
-  };
+  const { products, remove } = useProducts(token);
 
-  const removeProduct = async (id)=>{
-    try {
-      
-      const response = await axios.post(backendUrl + '/api/product/remove', {id}, {headers: {token}})
-      if(response.data.success){
-        toast.success(response.data.message)
-        await fetchList()
-      } else {
-        toast.error(response.data.message)
-      }
-    } catch (error) {
-      console.log(error)
-      toast.error(error.message)
-    }
-  }
-
-  useEffect(() => {
-    fetchList();
-  }, []);
+  const keys = TRANSLATION_KEYS.list;
 
   return (
     <div className="px-2 sm:px-8 py-12 h-screen">
       <div className="flex flex-col gap-2">
         <div className="grid grid-cols-[1fr_3fr_1fr_1fr_1fr] items-center py-1 px-2 bg-light bold-14 sm:bold-15 mb-3 rounded-sm">
-          <h5>Image</h5>
-          <h5>Name</h5>
-          <h5>Category</h5>
-          <h5>Price</h5>
-          <h5>Remove</h5>
+          {[keys.image, keys.name, keys.category, keys.price, keys.remove].map(
+            (key) => (
+              <h5 key={key}>{t(key)}</h5>
+            ),
+          )}
         </div>
-        {/* FOOD LIST */}
-        {list.map((item) => (
-          <div key={item._id} className="grid grid-cols-[1fr_1fr_1fr_1fr_1fr] md:grid-cols-[1fr_3fr_1fr_1fr_1fr] items-center gap-2 p-1 bg-light rounded-xl">
-            <img src={item.image} alt="" className="w-12 rounded-lg"/>
+        {products.map((item) => (
+          <div
+            key={item._id}
+            className="grid grid-cols-[1fr_1fr_1fr_1fr_1fr] md:grid-cols-[1fr_3fr_1fr_1fr_1fr] items-center gap-2 p-1 bg-light rounded-xl"
+          >
+            <img src={item.image} alt={item.name} className="w-12 rounded-lg" />
             <h5 className="text-sm font-semibold">{item.name}</h5>
-            <p className="font-semibold">{item.category}</p>
-            {/* PRICE FOR FIRST SIZE */}
-            <div className="text-sm font-semibold ">{currency}{Object.values(item.price)[0]}</div>
-            <div><TbTrash onClick={()=>removeProduct(item._id)} className="text-right md:text-center cursor-pointer text-lg"/></div>
+            <p className="font-semibold">
+              {Object.prototype.hasOwnProperty.call(
+                TRANSLATION_KEYS.categories,
+                item.category,
+              )
+                ? t(TRANSLATION_KEYS.categories[item.category], {
+                    defaultValue: item.category,
+                  })
+                : item.category}
+            </p>
+            <div className="text-sm font-semibold">
+              {CURRENCY}
+              {Object.values(item.price)[0]}
+            </div>
+            <div>
+              <button
+                type="button"
+                onClick={() => remove(item._id)}
+                aria-label={t(TRANSLATION_KEYS.product.remove)}
+              >
+                <TbTrash className="text-right md:text-center cursor-pointer text-lg" />
+              </button>
+            </div>
           </div>
-  ))}
+        ))}
       </div>
     </div>
   );
-};
-
-export default List;
+}

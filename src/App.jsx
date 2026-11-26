@@ -1,41 +1,34 @@
-import "react-toastify/dist/ReactToastify.css";
-import { ToastContainer } from "react-toastify";
-import Sidebar from "./components/Sidebar";
-import { Route, Routes } from "react-router-dom";
-import Add from "./pages/Add";
-import List from "./pages/List";
-import Orders from "./pages/Orders";
-import { useEffect, useState } from "react";
-import Login from "./components/Login";
+import 'react-toastify/dist/ReactToastify.css'
+import { ToastContainer } from 'react-toastify'
+import { Route, Routes } from 'react-router-dom'
+import LanguageSelector from './components/LanguageSelector'
+import Sidebar from './components/Sidebar'
+import Login from './components/Login'
+import Add from './pages/Add'
+import List from './pages/List'
+import Orders from './pages/Orders'
+import { ROUTES } from './constants/app'
+import { useSession } from './hooks/useSession'
 
-
-export const backendUrl = import.meta.env.VITE_BACKEND_URL
-export const currency = "$"
-
+/** Compone la sesión, la navegación y las páginas del administrador. */
 export default function App() {
-  const [token, setToken] = useState(localStorage.getItem('token') ? localStorage.getItem('token') : '');
-
-useEffect(()=>{
-  localStorage.setItem('token', token)
-}, [token])
-
+  const [token, setToken] = useSession()
   return (
     <main>
       <ToastContainer />
-      {token === "" ? (
-        <Login setToken={setToken} />
-      ) : (
-        <div className="bg-deep text-[#404040]">
-          <div className="mx-auto max-w-[1440px] flex flex-col sm:flex-row">
-            <Sidebar setToken={setToken}/>
+      <LanguageSelector />
+      {!token ? <Login setToken={setToken} /> : (
+        <div className="bg-deep text-tertiary">
+          <div className="mx-auto max-w-360 flex flex-col sm:flex-row">
+            <Sidebar setToken={setToken} />
             <Routes>
-              <Route path="/" element={<Add token={token}/>} />
-              <Route path="/list" element={<List token={token}/>} />
-              <Route path="/orders" element={<Orders token={token}/>} />
+              <Route path={ROUTES.ADD} element={<Add token={token} />} />
+              <Route path={ROUTES.LIST} element={<List token={token} />} />
+              <Route path={ROUTES.ORDERS} element={<Orders token={token} />} />
             </Routes>
           </div>
         </div>
       )}
     </main>
-  );
+  )
 }

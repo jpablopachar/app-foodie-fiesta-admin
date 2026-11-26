@@ -1,16 +1,18 @@
-# React + Vite
+# Foodie Fiesta Admin
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Panel administrativo de productos y pedidos, desarrollado con React y Vite.
 
-Currently, two official plugins are available:
+## Configuración y ejecución
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Instala las dependencias con `npm install`.
+2. Configura `VITE_BACKEND_URL=http://localhost:3000` en el `.env` local del administrador. Debe ser la URL base del servidor, sin `/api`.
+3. En el `.env` del administrador, configura `ADMIN_PORT=5174`. Esta variable solo determina el puerto de Vite; `PORT` sigue determinando el puerto del servidor. Si no está definida, se utiliza 5174.
+4. Inicia el servidor por separado y ejecuta `npm run dev` en este proyecto. El administrador estará en `http://localhost:5174`. Si el puerto está ocupado, Vite mostrará un error.
 
-## React Compiler
+Los archivos `.env` son locales y no deben incluirse en Git. La configuración de depuración de VS Code incluye `Administrador` y `Servidor, cliente y administrador`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Idiomas y validación
 
-## Expanding the ESLint configuration
+El selector permite usar español o inglés y comparte la preferencia con el cliente. Los textos se encuentran en `src/i18n/locales/`; los valores enviados a la API permanecen sin traducir.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Ejecuta `npm run lint` y `npm run build` para validar el proyecto.
